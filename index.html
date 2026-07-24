@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guia Completo — Skills do Claude Code | Nexus Mind</title>
+<meta name="description" content="Passo a passo detalhado de como instalar e usar as principais skills do Claude Code, mesmo se você nunca usou nada disso na vida."/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#DC2626;--rl:#EF4444;--w:#FFFFFF;--d:#0A0A0A;--d2:#141414;--d3:#1C1C1C;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--d);color:rgba(255,255,255,.85);line-height:1.6;}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;color:var(--w);}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px;}
+a{color:var(--rl);}
+code{font-family:'SF Mono',Consolas,monospace;}
+
+/* HERO */
+.hero{padding:90px 0 60px;text-align:center;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.07);}
+.hero::before{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(circle,rgba(220,38,38,.18) 0%,transparent 70%);pointer-events:none;}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;letter-spacing:1px;color:rgba(255,255,255,.5);margin-bottom:28px;position:relative;}
+.logo span{color:var(--rl);}
+.hero h1{font-size:clamp(30px,5vw,48px);font-weight:800;line-height:1.15;letter-spacing:-.5px;position:relative;max-width:720px;margin:0 auto;}
+.hero h1 .r{color:var(--rl);}
+.hero p{margin-top:18px;font-size:17px;color:rgba(255,255,255,.5);max-width:560px;margin-left:auto;margin-right:auto;position:relative;}
+
+/* SECTION */
+section{padding:56px 0;}
+section.alt{background:var(--d2);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--rl);margin-bottom:14px;}
+.eyebrow::before{content:'';width:20px;height:2px;background:var(--rl);}
+h2.title{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.3px;margin-bottom:10px;}
+.lead{font-size:16px;color:rgba(255,255,255,.55);max-width:640px;margin-bottom:32px;}
+
+/* GLOSSARY */
+.glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.gterm{background:var(--d2);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px;}
+.gterm .ic{font-size:26px;margin-bottom:10px;}
+.gterm h4{font-size:15px;margin-bottom:8px;}
+.gterm p{font-size:13.5px;color:rgba(255,255,255,.55);}
+
+/* STEP CARD (passo 0) */
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:24px;}
+.step{display:flex;gap:16px;background:var(--d2);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px;align-items:flex-start;}
+.step .num{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.4);color:var(--rl);font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.step .content{flex:1;font-size:14.5px;color:rgba(255,255,255,.75);}
+.step .content strong{color:var(--w);}
+pre{background:#000;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px 16px;margin-top:10px;overflow-x:auto;font-size:13.5px;color:#4ade80;}
+.warn{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.2);border-radius:10px;padding:12px 16px;margin-top:10px;font-size:13px;color:rgba(255,255,255,.65);}
+.warn strong{color:var(--w);}
+
+/* SKILL CARDS */
+.skill{background:var(--d2);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px 28px 26px;margin-bottom:22px;position:relative;overflow:hidden;}
+.skill.bonus{border-color:rgba(220,38,38,.35);background:linear-gradient(160deg,rgba(220,38,38,.08),var(--d2) 40%);}
+.skill-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.skill-badge{flex-shrink:0;width:44px;height:44px;border-radius:12px;background:rgba(220,38,38,.14);border:1px solid rgba(220,38,38,.35);color:var(--rl);font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;}
+.skill h3{font-size:19px;}
+.skill .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-top:2px;}
+.skill .desc{margin-top:14px;font-size:14.5px;color:rgba(255,255,255,.65);max-width:680px;}
+.skill .block{margin-top:16px;}
+.skill .block h5{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:8px;}
+.skill .install-steps{display:flex;flex-direction:column;gap:8px;}
+.mini-step{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:rgba(255,255,255,.65);}
+.mini-step .dot{flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--d3);color:rgba(255,255,255,.5);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.tip{margin-top:14px;background:rgba(255,255,255,.03);border-left:3px solid var(--rl);border-radius:0 8px 8px 0;padding:10px 14px;font-size:13px;color:rgba(255,255,255,.6);}
+.tip strong{color:var(--w);}
+.placeholder{color:rgba(255,255,255,.3);font-style:italic;}
+.no-install{display:flex;align-items:center;gap:8px;font-size:13.5px;color:rgba(255,255,255,.5);background:var(--d3);border-radius:8px;padding:10px 14px;width:fit-content;}
+
+/* TABLE */
+table.summary{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px;}
+table.summary th{text-align:left;padding:10px 14px;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.1);}
+table.summary td{padding:12px 14px;color:rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.06);}
+table.summary tr:last-child td{border-bottom:none;}
+table.summary code{color:#4ade80;font-size:12.5px;}
+
+/* CTA FINAL */
+.cta{text-align:center;padding:70px 0 90px;position:relative;}
+.cta::before{content:'';position:absolute;top:10%;left:50%;transform:translateX(-50%);width:800px;height:400px;background:radial-gradient(circle,rgba(220,38,38,.14) 0%,transparent 70%);pointer-events:none;}
+.cta h2{font-size:clamp(26px,4vw,38px);position:relative;}
+.cta p.lead{margin-left:auto;margin-right:auto;position:relative;}
+.video-wrap{position:relative;max-width:720px;margin:32px auto 0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 60px rgba(0,0,0,.5);aspect-ratio:16/9;background:#000;}
+.video-wrap iframe{width:100%;height:100%;border:0;display:block;}
+.btn-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px;position:relative;}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15px;padding:16px 30px;border-radius:100px;text-decoration:none;transition:all .15s;}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 8px 24px rgba(220,38,38,.35);}
+.btn-primary:hover{background:#b91c1c;transform:translateY(-2px);}
+.btn-secondary{background:transparent;color:var(--w);border:1.5px solid rgba(255,255,255,.2);}
+.btn-secondary:hover{border-color:rgba(255,255,255,.5);transform:translateY(-2px);}
+
+footer{text-align:center;padding:32px 0;font-size:12px;color:rgba(255,255,255,.25);border-top:1px solid rgba(255,255,255,.06);}
+
+@media(max-width:680px){
+.glossary{grid-template-columns:1fr;}
+.step{flex-direction:column;}
+.btn-row{flex-direction:column;align-items:stretch;}
+.btn{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<div class="wrap">
+<div class="logo">Método <span>Demanda Infinita®</span></div>
+<h1>Guia Completo: Como Instalar e Usar as <span class="r">Skills do Claude Code</span></h1>
+<p>Passo a passo bem detalhado — como se você nunca tivesse instalado nada disso na vida. Sem termo técnico sem explicação.</p>
+<div class="video-wrap" style="margin-top:36px;">
+<iframe src="https://www.youtube.com/embed/vUlwDMc_7gU" title="Guia das Skills do Claude Code — vídeo completo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+<div class="eyebrow">Antes de começar</div>
+<h2 class="title">3 palavras que você precisa entender</h2>
+<p class="lead">Só isso já resolve 90% da confusão de quem está começando agora.</p>
+<div class="glossary">
+<div class="gterm">
+<div class="ic">💻</div>
+<h4>Claude Code</h4>
+<p>Um programa que você usa no computador (dentro do "terminal") pra conversar com a IA da Anthropic e pedir pra ela fazer tarefas — desde escrever um texto até criar um sistema inteiro.</p>
+</div>
+<div class="gterm">
+<div class="ic">⌨️</div>
+<h4>Terminal</h4>
+<p>Aquela telinha preta (ou branca) onde você digita comandos em vez de clicar em botões. Você escreve o comando, aperta Enter, e pronto.</p>
+</div>
+<div class="gterm">
+<div class="ic">🧩</div>
+<h4>Skill</h4>
+<p>Um "plugin" ou "manual de instruções" que você instala dentro do Claude Code. Depois de instalada, ele passa a saber fazer aquela tarefa específica muito melhor.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<div class="eyebrow">Passo 0</div>
+<h2 class="title">Instalando o Claude Code</h2>
+<p class="lead">Só quem nunca usou. Se você já usa no dia a dia, pode pular direto pras skills.</p>
+<div class="steps">
+<div class="step">
+<div class="num">1</div>
+<div class="content">Abra o <strong>Terminal</strong> do seu computador.<br/>No Mac: aperte <code>Cmd + Espaço</code>, digite "Terminal" e aperte Enter.<br/>No Windows: abra o "PowerShell" (procure na barra de pesquisa do Windows).</div>
+</div>
+<div class="step">
+<div class="num">2</div>
+<div class="content">Copie e cole esse comando, depois aperte <strong>Enter</strong>:
+<pre>npm install -g @anthropic-ai/claude-code</pre>
+<div class="warn">⚠️ Se aparecer erro dizendo que "npm" não é reconhecido, instale o <strong>Node.js</strong> primeiro em <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> (versão "LTS"), feche e abra o terminal de novo, e repita esse passo.</div>
+</div>
+</div>
+<div class="step">
+<div class="num">3</div>
+<div class="content">Depois de instalar, digite:
+<pre>claude</pre>
+e aperte Enter. Na primeira vez, ele vai pedir login com sua conta Claude/Anthropic — siga as instruções na tela.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="eyebrow">As Skills</div>
+<h2 class="title">6 skills + 1 bônus</h2>
+<p class="lead">As mesmas que uso toda vez que entro numa empresa nova ou num projeto novo.</p>
+
+<div class="skill">
+<div class="skill-head">
+<div class="skill-badge">1</div>
+<div><h3>Skill Creator</h3><span class="tag">A que cria todas as outras</span></div>
+</div>
+<p class="desc">Você explica pro Claude o que quer que uma skill faça — como se estivesse explicando pra um estagiário novo. Ele mesmo escreve, testa e ajusta essa skill sozinho, e te entrega pronta pra usar.</p>
+<div class="block">
+<h5>Como instalar</h5>
+<div class="install-steps">
+<div class="mini-step"><span class="dot">1</span>Abra o Claude Code (digite <code>claude</code> no terminal).</div>
+<div class="mini-step"><span class="dot">2</span>Digite exatamente isso e aperte Enter:</div>
+</div>
+<pre>/plugin install skill-creator</pre>
+</div>
+<div class="block">
+<h5>Como usar</h5>
+<p style="font-size:13.5px;color:rgba(255,255,255,.6);">Peça algo como: <em>"Cria uma skill que escreve descrição de imóvel pronta pra anúncio, no meu tom de voz."</em></p>
+</div>
+<div class="tip">💡 <strong>Dica:</strong> deixe essa skill ativada em todos os seus projetos — ela é a "fábrica" que constrói as outras.</div>
+</div>
+
+<div class="skill">
+<div class="skill-head">
+<div class="skill-badge">2</div>
+<div><h3>Superpowers</h3><span class="tag">Faz o Claude trabalhar como sênior</span></div>
+</div>
+<p class="desc">Em vez de sair fazendo na hora (e errar), o Claude para, pensa no problema inteiro, testa a ideia num espaço separado do seu projeto — e só depois entrega, checando o próprio trabalho duas vezes antes.</p>
+<div class="block">
+<h5>Como instalar</h5>
+<pre class="placeholder">[ comando/link de instalação — a preencher ]</pre>
+</div>
+<div class="tip">💡 <strong>Dica:</strong> seu primeiro resultado sai muito mais próximo de 100% pronto — você corrige menos depois, economizando tempo e dinheiro.</div>
+</div>
+
+<div class="skill">
+<div class="skill-head">
+<div class="skill-badge">3</div>
+<div><h3>GSD</h3><span class="tag">Mantém o "cérebro" do Claude descansado</span></div>
+</div>
+<p class="desc">Numa conversa muito longa, o Claude vai "cansando" — esquece o que você pediu no começo, corta caminho. O GSD chama um Claude "novo e descansado" pra cada tarefa específica, em vez de sobrecarregar uma única conversa com tudo.</p>
+<div class="block">
+<h5>Como instalar</h5>
+<pre>/gsd-real</pre>
+</div>
+<div class="tip">💡 <strong>Dica:</strong> tem checagem automática — pega coisas que você pediu e que ficaram esquecidas no meio do caminho.</div>
+</div>
+
+<div class="skill">
+<div class="skill-head">
+<div class="skill-badge">4</div>
+<div><h3>/review e /ultra-review</h3><span class="tag">Já vem pronto, não precisa instalar</span></div>
+</div>
+<p class="desc"><strong style="color:var(--w)">/review</strong> → como pedir pra um revisor experiente dar uma olhada rápida. Rápido e não custa nada além do seu uso normal.<br/><br/><strong style="color:var(--w)">/ultra-review</strong> → como contratar uma equipe inteira de revisores ao mesmo tempo, cada um olhando um ângulo diferente (lógica, segurança, performance). Só avisa de um problema depois de <strong style="color:var(--w)">confirmado de verdade</strong>.</p>
+<div class="block">
+<h5>Como usar</h5>
+<div class="no-install">✅ Termine a tarefa e digite <code style="color:#4ade80;">/review</code> ou <code style="color:#4ade80;">/ultra-review</code></div>
+</div>
+<div class="warn" style="margin-top:14px;">⚠️ O <strong>/ultra-review</strong> não é de graça em todas as contas — Pro e Max ganham algumas rodadas grátis, depois cobra por rodada. Confira o valor antes de usar.</div>
+</div>
+
+<div class="skill">
+<div class="skill-head">
+<div class="skill-badge">5</div>
+<div><h3>Context Mode</h3><span class="tag">Organiza a memória dentro da mesma conversa</span></div>
+</div>
+<p class="desc">Tudo que o Claude lê fica guardado na memória — mesmo o que não interessa. Com o tempo, ela enche e ele esquece detalhe importante. O Context Mode filtra o que realmente importa e guarda o resto num "caderninho" separado — nada se perde quando a memória precisa ser resumida.</p>
+<div class="block">
+<h5>Como instalar</h5>
+<pre class="placeholder">[ comando/link de instalação — a preencher ]</pre>
+<p style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;">Depois de instalar, reinicie o Claude Code pra ativar.</p>
+</div>
+<div class="tip">💡 <strong>Dica:</strong> é o que faz uma conversa que antes travava depois de meia hora conseguir rodar por horas sem perder o fio.</div>
+</div>
+
+<div class="skill">
+<div class="skill-head">
+<div class="skill-badge">6</div>
+<div><h3>claude-mem</h3><span class="tag">Leva o conhecimento de uma sessão pra outra</span></div>
+</div>
+<p class="desc">Toda vez que você abre um projeto novo, o Claude começa do zero. O claude-mem acompanha tudo (o que foi editado, decidido, corrigido) e guarda um resumo organizado — na próxima vez, a parte que interessa já volta sozinha pra conversa.</p>
+<div class="block">
+<h5>Como instalar</h5>
+<pre class="placeholder">[ comando/link de instalação — a preencher ]</pre>
+</div>
+<div class="tip">💡 <strong>Dica:</strong> em vez de devolver tudo de uma vez, ele dá um resumo curto primeiro e só busca mais detalhe se for realmente preciso.</div>
+</div>
+
+<div class="skill bonus">
+<div class="skill-head">
+<div class="skill-badge">🎁</div>
+<div><h3>Roteiro LinkedIn — Demanda Infinita</h3><span class="tag">Bônus — essa não ajuda a entregar projeto, ajuda a conseguir cliente</span></div>
+</div>
+<p class="desc">Pega o seu jeito de pensar e de falar, e transforma isso em posts de isca pro LinkedIn — o tipo de conteúdo que para o feed de quem decide comprar (dono de empresa, sócio, gestor) e faz esse lead comentar, receber a proposta na DM e vir até você pedir uma reunião. Sem tráfego pago e sem prospecção ativa.</p>
+<div class="block">
+<h5>Como funciona, por dentro</h5>
+<div class="install-steps">
+<div class="mini-step"><span class="dot">→</span>Hook com a dor + promessa já na primeira linha</div>
+<div class="mini-step"><span class="dot">→</span>Identificação com o problema, depois o "como funciona" em bullets curtos</div>
+<div class="mini-step"><span class="dot">→</span>Prova social com número real (nunca número inventado)</div>
+<div class="mini-step"><span class="dot">→</span>Entregável detalhado — o que a pessoa recebe na DM, bem descrito</div>
+<div class="mini-step"><span class="dot">→</span>CTA simples: "Comenta [palavra-chave] que te mando na DM"</div>
+</div>
+</div>
+<div class="block">
+<h5>Prova real (post de referência)</h5>
+<div class="glossary" style="grid-template-columns:repeat(3,1fr);gap:10px;">
+<div class="gterm" style="padding:14px;text-align:center;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:var(--rl);">1.648</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">comentários</div></div>
+<div class="gterm" style="padding:14px;text-align:center;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:var(--rl);">60.064</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">impressões</div></div>
+<div class="gterm" style="padding:14px;text-align:center;"><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:var(--rl);">R$0</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;">em anúncio</div></div>
+</div>
+</div>
+<div class="block">
+<h5>Como instalar (2 minutos)</h5>
+<div class="install-steps">
+<div class="mini-step"><span class="dot">1</span>Acesse <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> e faça login.</div>
+<div class="mini-step"><span class="dot">2</span>Clique em "Projects" e crie um novo Project.</div>
+<div class="mini-step"><span class="dot">3</span>Cole o conteúdo da skill "Roteiro LinkedIn — Demanda Infinita" nas instruções do Project.</div>
+<div class="mini-step"><span class="dot">4</span>Pronto — toda conversa dentro desse Project já usa a skill.</div>
+</div>
+</div>
+<div class="block">
+<h5>Como usar</h5>
+<p style="font-size:13.5px;color:rgba(255,255,255,.6);">Diga o tema e a palavra-chave que você quer usar — a skill te dá 3 variações de hook pra escolher, depois escreve o post completo.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<div class="eyebrow">Resumo rápido</div>
+<h2 class="title">Tudo numa tabela só</h2>
+<table class="summary">
+<thead><tr><th>#</th><th>Skill</th><th>Resolve</th><th>Comando</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Skill Creator</td><td>Cria novas skills sozinha</td><td><code>/plugin install skill-creator</code></td></tr>
+<tr><td>2</td><td>Superpowers</td><td>Planeja e testa como sênior</td><td class="placeholder">a preencher</td></tr>
+<tr><td>3</td><td>GSD</td><td>Mantém contexto limpo em tarefas longas</td><td><code>/gsd-real</code></td></tr>
+<tr><td>4</td><td>/review e /ultra-review</td><td>Revisa antes do cliente ver</td><td>já vem pronto</td></tr>
+<tr><td>5</td><td>Context Mode</td><td>Organiza a memória da sessão atual</td><td class="placeholder">a preencher</td></tr>
+<tr><td>6</td><td>claude-mem</td><td>Lembra do projeto entre sessões</td><td class="placeholder">a preencher</td></tr>
+<tr><td>7</td><td>Roteiro LinkedIn (bônus)</td><td>Gera reunião qualificada sem tráfego pago</td><td>colar nas instruções do Project</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="cta">
+<div class="wrap">
+<div class="eyebrow" style="justify-content:center;">Quer ir além das 6 skills?</div>
+<h2>Descubra como isso vira <span style="color:var(--rl);">reunião qualificada</span> todo dia</h2>
+<p class="lead">A skill bônus (Roteiro LinkedIn) faz parte de um método maior: a Demanda Infinita. Assista o vídeo completo abaixo ou já marque uma conversa direto com nosso time.</p>
+<div class="video-wrap">
+<iframe src="https://www.youtube.com/embed/dQiAdW0Dguc" title="Demanda Infinita — vídeo completo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<div class="btn-row">
+<a class="btn btn-primary" href="https://cal.com/admin-grupo-nexusmind-hxbhcy/bate-papo-nexusmind" target="_blank" rel="noopener">📅 Marcar uma reunião</a>
+<a class="btn btn-secondary" href="https://youtu.be/dQiAdW0Dguc?si=Ppfq0KcIo8H2ib0U" target="_blank" rel="noopener">▶️ Assistir no YouTube</a>
+</div>
+</div>
+</section>
+
+<footer>Nexus Mind · Demanda Infinita</footer>
+
+</body>
+</html>
